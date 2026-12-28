@@ -171,7 +171,7 @@
                 let number = try await register.contacts.add(alone, to: nil)
                 let listing = try await register.listing(nil, after: nil, limit: 10)
                 collector.expect("a person without an entry is listed among the people", listing.people.map(\.details), [alone])
-                collector.expect("a person without an entry is on no entry", listing.entries.flatMap(\.contacts).contains { $0.number == number }, false)
+                collector.expect("a person without an entry is on no entry", listing.entries.lazy.flatMap(\.contacts).contains { $0.number == number }, false)
             }
 
             await collector.attempt("a person past their review-by date is deleted, and only they are") {
