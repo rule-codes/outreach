@@ -13,7 +13,7 @@
     @Suite struct `Tool Tests` {
         static func tools() async throws -> [ModelContextProtocol.Server.Tool] {
             let database = try SQLite.Database()
-            try await Outreach_Schema.migrate(database)
+            try await Outreach.Schema.migrate(database)
             return Outreach.Tools(Outreach.Register(database: database, now: { 1_795_000_000 }), subject: .venue, basis: .invented, today: { nil }).tools
         }
 

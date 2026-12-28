@@ -13,7 +13,7 @@
     @Suite struct `Site Tests` {
         func site() async throws -> Outreach.Site {
             let database = try SQLite.Database()
-            try await Outreach_Schema.migrate(database)
+            try await Outreach.Schema.migrate(database)
             return Outreach.Site(
                 Outreach.Register(database: database, now: { 1_795_000_000 }),
                 subject: .venue,

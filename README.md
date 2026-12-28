@@ -29,7 +29,7 @@ The store keeps subjects in `outreachSubjects` and their attributes in `outreach
 A store that keeps its subjects in one table of its own (columns `number`, `name`, `status`, `changed`, and one text column per attribute), and names a subject in the two other tables by another column, is moved by giving that table to the migrator:
 
 ```swift
-try await Outreach_Schema.migrate(database, former: .init(table: "venues", column: "venue", attributes: ["site", "city"]))
+try await Outreach.Schema.migrate(database, former: .init(table: "venues", column: "venue", attributes: ["site", "city"]))
 ```
 
 The migration named `Inventory` in `outreachMigrations` is the one that store already ran. The migration `Subjects` copies every row into the two new tables, renames the column, and leaves the former table as it is.

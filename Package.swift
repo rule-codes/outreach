@@ -66,6 +66,7 @@ let package = Package(
         .target(
             name: "Outreach Schema",
             dependencies: [
+                .target(name: "Outreach"),
                 .product(name: "ISO 9075-3", package: "iso-9075-3", condition: .when(traits: ["SQL"])),
                 .product(name: "SQL", package: "sql", condition: .when(traits: ["SQL"])),
                 .product(name: "SQL Macros", package: "sql", condition: .when(traits: ["SQL"])),

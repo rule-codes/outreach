@@ -1,8 +1,9 @@
 #if SQL
     import ISO_9075_3
+    public import Outreach
     import SQL
 
-    extension Outreach_Schema {
+    extension Outreach.Schema {
         public struct Former: Sendable {
             public let name: String
             public let column: String
@@ -16,7 +17,7 @@
         }
     }
 
-    extension Outreach_Schema.Former {
+    extension Outreach.Schema.Former {
         var creation: ISO.`9075`.`2`.Fragment {
             var statement: ISO.`9075`.`2`.Fragment = #"CREATE TABLE \#(quote: name) ("number" BIGINT NOT NULL PRIMARY KEY, "name" TEXT NOT NULL UNIQUE, "#
             for attribute in attributes {

@@ -11,10 +11,10 @@
     import Testing
 
     @Suite struct `Former Shape Tests` {
-        static let former = Outreach_Schema.Former(table: "venues", column: "venue", attributes: ["site", "city", "note"])
+        static let former = Outreach.Schema.Former(table: "venues", column: "venue", attributes: ["site", "city", "note"])
 
         static func shape<Database: ISO.`9075`.`3`.Database>(_ database: Database) async throws {
-            var migrator = SQL.Migrator<Database>(table: Outreach_Schema.table)
+            var migrator = SQL.Migrator<Database>(table: Outreach.Schema.table)
             migrator.register("Inventory") { (connection: borrowing Database.Connection) throws(ISO.`9075`.`3`.Error) in
                 for statement: ISO.`9075`.`2`.Fragment in [
                     #"CREATE TABLE "venues" ("number" BIGINT NOT NULL PRIMARY KEY, "name" TEXT NOT NULL UNIQUE, "site" TEXT NOT NULL, "city" TEXT NOT NULL, "note" TEXT NOT NULL, "status" TEXT NOT NULL, "changed" BIGINT NOT NULL)"#,
@@ -34,8 +34,8 @@
         @Test func `a store that holds rows in the former shape keeps them all`() async throws {
             let database = try SQLite.Database()
             try await Self.shape(database)
-            try await Outreach_Schema.migrate(database, former: Self.former)
-            try await Outreach_Schema.migrate(database, former: Self.former)
+            try await Outreach.Schema.migrate(database, former: Self.former)
+            try await Outreach.Schema.migrate(database, former: Self.former)
             let register = Outreach.Register(database: database, now: { 1_795_000_000 })
             let listing = try await register.listing(nil, after: nil, limit: 10)
 
@@ -59,7 +59,7 @@
         @Test func `the former table is kept as it was`() async throws {
             let database = try SQLite.Database()
             try await Self.shape(database)
-            try await Outreach_Schema.migrate(database, former: Self.former)
+            try await Outreach.Schema.migrate(database, former: Self.former)
             let names = try await database.read(as: ISO.`9075`.`3`.Error.self) { connection throws(ISO.`9075`.`3`.Error) in
                 try connection.fetchAll(#"SELECT "name" FROM "venues" ORDER BY "number""#) { row throws(ISO.`9075`.`3`.Error) in
                     switch try row.value(named: "name") {
@@ -73,7 +73,7 @@
 
         @Test func `a new store that is given a former table ends in the same shape`() async throws {
             let database = try SQLite.Database()
-            try await Outreach_Schema.migrate(database, former: Self.former)
+            try await Outreach.Schema.migrate(database, former: Self.former)
             let register = Outreach.Register(database: database, now: { 1 })
             let number = try await register.entries.add(try .init(name: try .init("Quill Quay"), status: "found", values: ["city": try .init("Harbourtown")]))
             #expect(try await register.entry(number).details["city"].description == "Harbourtown")

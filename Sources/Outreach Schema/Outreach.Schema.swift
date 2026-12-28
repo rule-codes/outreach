@@ -1,12 +1,16 @@
 #if SQL
     public import ISO_9075_3
+    public import Outreach
     public import SQL
     import SQL_Macros
     public import SQL_Migrations
 
-    public enum Outreach_Schema {}
+    extension Outreach {
+        // UNFROZEN: a namespace without cases has no layout to fix
+        public enum Schema {}
+    }
 
-    extension Outreach_Schema {
+    extension Outreach.Schema {
         public static let table = ISO.`9075`.`2`.Identifier("outreachMigrations")
 
         public static func migrator<Database: ISO.`9075`.`3`.Database>(former: Former? = nil) -> SQL.Migrator<Database> {

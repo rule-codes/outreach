@@ -15,7 +15,7 @@
     @Suite struct `Store Law Tests` {
         @Test func `the register keeps its laws on SQLite in memory`() async throws {
             let database = try SQLite.Database()
-            try await Outreach_Schema.migrate(database)
+            try await Outreach.Schema.migrate(database)
             #expect(await Outreach.Laws.violations(of: database) == [])
         }
 
