@@ -141,7 +141,7 @@ let package = Package(
                 .product(name: "ISO 9075-3", package: "iso-9075-3", condition: .when(traits: ["SQL"])),
                 .product(name: "SQL Test Support", package: "sql", condition: .when(traits: ["SQL"])),
                 .product(name: "Tagged", package: "tagged"),
-                .product(name: "Time", package: "time", condition: .when(traits: ["SQL"])),
+                .product(name: "Time Test Support", package: "time", condition: .when(traits: ["SQL"])),
             ]
         ),
         .testTarget(

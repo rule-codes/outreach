@@ -5,7 +5,7 @@
     public import SQL_Test_Support
     import ISO_8601_1
     import Tagged
-    import Time
+    import Time_Test_Support
 
     extension Outreach {
         public enum Laws {}
