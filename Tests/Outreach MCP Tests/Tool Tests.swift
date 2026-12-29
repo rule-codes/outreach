@@ -9,12 +9,13 @@
     import SQLite
     import SQLite_SQL
     import Testing
+    import Time
 
     @Suite struct `Tool Tests` {
         static func tools() async throws -> [ModelContextProtocol.Server.Tool] {
             let database = try SQLite.Database()
             try await Outreach.Schema.migrate(database)
-            return Outreach.Tools(Outreach.Register(database: database, now: { 1_795_000_000 }), subject: .venue, basis: .invented, today: { nil }).tools
+            return Outreach.Tools(Outreach.Register(database: database, now: { Time.Instant(secondsSinceUnixEpoch: 1_795_000_000) }), subject: .venue, basis: .invented, today: { nil }).tools
         }
 
         static func call(_ tools: [ModelContextProtocol.Server.Tool], _ name: String, _ arguments: [(String, JSON)]) async throws -> (output: JSON, failed: Bool) {

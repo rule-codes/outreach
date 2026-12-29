@@ -166,6 +166,7 @@ let package = Package(
                 .product(name: "SQL Test Support", package: "sql", condition: .when(traits: ["SQL"])),
                 .product(name: "SQLite", package: "sqlite", condition: .when(traits: ["SQL"])),
                 .product(name: "SQLite SQL", package: "sqlite", condition: .when(traits: ["SQL"])),
+                .product(name: "Time", package: "time", condition: .when(traits: ["SQL"])),
             ]
         ),
         .testTarget(
@@ -180,6 +181,7 @@ let package = Package(
                 .product(name: "ISO 639", package: "iso-639"),
                 .product(name: "SQLite", package: "sqlite", condition: .when(traits: ["SQL"])),
                 .product(name: "SQLite SQL", package: "sqlite", condition: .when(traits: ["SQL"])),
+                .product(name: "Time", package: "time", condition: .when(traits: ["SQL"])),
             ]
         ),
         .testTarget(
@@ -194,6 +196,7 @@ let package = Package(
                 .product(name: "Model Context Protocol Server", package: "model-context-protocol", condition: .when(traits: ["MCP"])),
                 .product(name: "SQLite", package: "sqlite", condition: .when(traits: ["SQL"])),
                 .product(name: "SQLite SQL", package: "sqlite", condition: .when(traits: ["SQL"])),
+                .product(name: "Time", package: "time", condition: .when(traits: ["SQL"])),
             ]
         ),
     ],

@@ -9,6 +9,7 @@
     import SQLite
     import SQLite_SQL
     import Testing
+    import Time
 
     @Suite struct `Former Shape Tests` {
         static let former = Outreach.Schema.Former(table: "venues", column: "venue", attributes: ["site", "city", "note"])
@@ -36,13 +37,13 @@
             try await Self.shape(database)
             try await Outreach.Schema.migrate(database, former: Self.former)
             try await Outreach.Schema.migrate(database, former: Self.former)
-            let register = Outreach.Register(database: database, now: { 1_795_000_000 })
+            let register = Outreach.Register(database: database, now: { Time.Instant(secondsSinceUnixEpoch: 1_795_000_000) })
             let listing = try await register.listing(nil, after: nil, limit: 10)
 
             #expect(listing.entries.map(\.details.name.description) == ["Ink Hall", "Quill Quay"])
             #expect(listing.counts == ["approached": 1, "found": 1])
             let quay = try #require(listing.entries.last)
-            #expect(quay.number == 1 && quay.changed == 100 && quay.details.status == "approached")
+            #expect(quay.number == 1 && quay.changed == Time.Instant(secondsSinceUnixEpoch: 100) && quay.details.status == "approached")
             #expect(quay.details["site"].description == "https://example.com" && quay.details["city"].description == "Harbourtown")
             #expect(quay.details["note"].description == "A note")
             #expect(quay.contacts.map(\.details.name.description) == ["Ann Example"])
@@ -74,7 +75,7 @@
         @Test func `a new store that is given a former table ends in the same shape`() async throws {
             let database = try SQLite.Database()
             try await Outreach.Schema.migrate(database, former: Self.former)
-            let register = Outreach.Register(database: database, now: { 1 })
+            let register = Outreach.Register(database: database, now: { Time.Instant(secondsSinceUnixEpoch: 1) })
             let number = try await register.entries.add(try .init(name: try .init("Quill Quay"), status: "found", values: ["city": try .init("Harbourtown")]))
             #expect(try await register.entry(number).details["city"].description == "Harbourtown")
         }

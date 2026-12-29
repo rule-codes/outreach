@@ -9,13 +9,14 @@
     import SQLite
     import SQLite_SQL
     import Testing
+    import Time
 
     @Suite struct `Site Tests` {
         func site() async throws -> Outreach.Site {
             let database = try SQLite.Database()
             try await Outreach.Schema.migrate(database)
             return Outreach.Site(
-                Outreach.Register(database: database, now: { 1_795_000_000 }),
+                Outreach.Register(database: database, now: { Time.Instant(secondsSinceUnixEpoch: 1_795_000_000) }),
                 subject: .venue,
                 basis: .invented,
                 address: "/review?tab=venues",

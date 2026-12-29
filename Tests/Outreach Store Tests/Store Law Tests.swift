@@ -11,6 +11,7 @@
     import SQLite
     import SQLite_SQL
     import Testing
+    import Time
 
     @Suite struct `Store Law Tests` {
         @Test func `the register keeps its laws on SQLite in memory`() async throws {
@@ -21,7 +22,7 @@
 
         @Test func `each change says that the register is unavailable when its database fails`() async throws {
             let recording = SQL.Recording()
-            let register = Outreach.Register(database: recording, now: { 1_795_000_000 })
+            let register = Outreach.Register(database: recording, now: { Time.Instant(secondsSinceUnixEpoch: 1_795_000_000) })
             let review = try #require(ISO.`8601`.`1`.CalendarDate(extended: "2027-11-20"))
             let entry = try Outreach.Entry.Details(name: try .init("Ink Hall"), status: "found")
             let contact = try Outreach.Contact.Details(name: try .init("Invented Person"), channel: .email, basis: "interest", review: review)
