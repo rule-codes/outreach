@@ -5,10 +5,11 @@
     public import SQL
     public import SQL_Interface
     import Tagged
+    public import Time
 
     extension Outreach.Log.Add: SQL.Writing {
-        public static func answer(_ asked: Input, _ connection: borrowing some SQL.Connection, in context: Int) throws(Outreach.Refusal) -> Outreach.Approach.Number {
-            let (details, entry, moment) = (asked.details, asked.entry.underlying, context)
+        public static func answer(_ asked: Input, _ connection: borrowing some SQL.Connection, in context: Time.Instant) throws(Outreach.Refusal) -> Outreach.Approach.Number {
+            let (details, entry, moment) = (asked.details, asked.entry.underlying, Int(context.seconds))
             try Outreach.Entry.Present(number: entry).run(connection)
             try Outreach.Approach.Reached(contact: details.contact?.underlying, entry: entry).run(connection)
             return Outreach.Approach.Number(

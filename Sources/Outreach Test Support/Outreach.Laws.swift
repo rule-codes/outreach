@@ -5,6 +5,7 @@
     public import SQL_Test_Support
     import ISO_8601_1
     import Tagged
+    import Time
 
     extension Outreach {
         public enum Laws {}
@@ -31,8 +32,8 @@
                 collector.record("the laws' days", expected: "days", actual: "none")
                 return collector.violations
             }
-            let register = Outreach.Register(database: database, now: { 1_795_000_000 })
-            let later = Outreach.Register(database: database, now: { 1_795_000_100 })
+            let register = Outreach.Register(database: database, now: { Time.Instant(secondsSinceUnixEpoch: 1_795_000_000) })
+            let later = Outreach.Register(database: database, now: { Time.Instant(secondsSinceUnixEpoch: 1_795_000_100) })
 
             await collector.attempt("a new register holds nothing") {
                 let listing = try await register.listing(nil, after: nil, limit: 10)
@@ -49,7 +50,7 @@
                 collector.expect("entries are listed by name", listing.entries.map(\.details.name.description), ["Ink Hall", "Quill Quay"])
                 collector.expect("an entry keeps every detail it was given", listing.entries.last?.details, quay)
                 collector.expect("the counts follow the status", listing.counts, ["found": 2])
-                collector.expect("an entry remembers when it changed", listing.entries.first?.changed, 1_795_000_000)
+                collector.expect("an entry remembers when it changed", listing.entries.first?.changed, Time.Instant(secondsSinceUnixEpoch: 1_795_000_000))
                 collector.expect("one entry is read by its number", try await register.entry(1).details, quay)
             }
 
@@ -71,7 +72,7 @@
                 try await later.entries.edit(2, details: approached)
                 let all = try await register.listing(nil, after: nil, limit: 10)
                 collector.expect("an edited entry keeps the edit", all.entries.first?.details, approached)
-                collector.expect("an edit moves the entry's moment", all.entries.first?.changed, 1_795_000_100)
+                collector.expect("an edit moves the entry's moment", all.entries.first?.changed, Time.Instant(secondsSinceUnixEpoch: 1_795_000_100))
                 collector.expect("the counts follow the status", all.counts, ["found": 1, "approached": 1])
                 collector.expect("filtering by status lists only those", try await register.listing("approached", after: nil, limit: 10).entries.map(\.number), [2])
             }

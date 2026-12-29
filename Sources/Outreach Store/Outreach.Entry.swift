@@ -1,10 +1,10 @@
 #if SQL
-    import Cardinal
     import ISO_9075_3
     import Outreach
     import Outreach_SQL
     import SQL
     import Tagged
+    import Time
 
     extension Outreach.Entry {
         static func read(
@@ -41,7 +41,7 @@
                     details: details,
                     contacts: people[row.number] ?? [],
                     approaches: sent[row.number] ?? [],
-                    changed: Cardinal(UInt(max(row.changed, 0)))
+                    changed: Time.Instant(secondsSinceUnixEpoch: Int64(row.changed))
                 )
             }
         }

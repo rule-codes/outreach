@@ -5,9 +5,10 @@
     public import SQL
     public import SQL_Interface
     import Tagged
+    public import Time
 
     extension Outreach.Entries.Remove: SQL.Writing {
-        public static func answer(_ asked: Input, _ connection: borrowing some SQL.Connection, in _: Int) throws(Outreach.Refusal) {
+        public static func answer(_ asked: Input, _ connection: borrowing some SQL.Connection, in _: Time.Instant) throws(Outreach.Refusal) {
             let number = asked.number.underlying
             try Outreach.Entry.Present(number: number).run(connection)
             try Outreach.Refusal.database { () throws(ISO.`9075`.`3`.Error) in

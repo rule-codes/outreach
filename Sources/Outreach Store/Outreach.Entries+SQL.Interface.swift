@@ -3,11 +3,12 @@
     public import Outreach
     public import SQL
     public import SQL_Interface
+    public import Time
 
     extension Outreach.Entries: SQL.Interface {
-        public typealias Context = Int
+        public typealias Context = Time.Instant
 
-        public init(database: some ISO.`9075`.`3`.Database, now: @escaping @Sendable () -> Int) {
+        public init(database: some ISO.`9075`.`3`.Database, now: @escaping @Sendable () -> Time.Instant) {
             self.init(over: database, in: now)
         }
     }

@@ -3,9 +3,10 @@
     public import Outreach
     public import SQL
     public import SQL_Interface
+    public import Time
 
     extension Outreach.Register: SQL.Interface {
-        public init(database: some ISO.`9075`.`3`.Database, now: @escaping @Sendable () -> Int) {
+        public init(database: some ISO.`9075`.`3`.Database, now: @escaping @Sendable () -> Time.Instant) {
             self.init(
                 listing: Outreach.Register.Listing.function(over: database),
                 entry: Outreach.Register.Entry.function(over: database),

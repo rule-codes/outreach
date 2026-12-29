@@ -41,6 +41,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/sql", branch: "main", traits: ["Interface"]),
         .package(url: "https://github.com/rule-codes/sqlite", branch: "main", traits: ["SQL"]),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
+        .package(url: "https://github.com/rule-codes/time", branch: "main"),
     ],
     targets: [
         .target(
@@ -51,6 +52,7 @@ let package = Package(
                 .product(name: "ISO 639", package: "iso-639"),
                 .product(name: "ISO 8601-1", package: "iso-8601-1"),
                 .product(name: "Tagged", package: "tagged"),
+                .product(name: "Time", package: "time"),
             ]
         ),
         .target(
@@ -84,6 +86,7 @@ let package = Package(
                 .product(name: "SQL", package: "sql", condition: .when(traits: ["SQL"])),
                 .product(name: "SQL Interface", package: "sql", condition: .when(traits: ["SQL"])),
                 .product(name: "Tagged", package: "tagged", condition: .when(traits: ["SQL"])),
+                .product(name: "Time", package: "time", condition: .when(traits: ["SQL"])),
             ]
         ),
         .target(
@@ -138,6 +141,7 @@ let package = Package(
                 .product(name: "ISO 9075-3", package: "iso-9075-3", condition: .when(traits: ["SQL"])),
                 .product(name: "SQL Test Support", package: "sql", condition: .when(traits: ["SQL"])),
                 .product(name: "Tagged", package: "tagged"),
+                .product(name: "Time", package: "time", condition: .when(traits: ["SQL"])),
             ]
         ),
         .testTarget(
