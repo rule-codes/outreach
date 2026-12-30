@@ -1,18 +1,13 @@
+import Product_Macro
+
 extension Outreach {
+    @Memberwise
     public struct Subject: Sendable {
         public let noun: String
         public let words: Words
         public let statuses: [Status]
         public let attributes: [Attribute]
-        public let facts: [String]
-
-        public init(noun: String, words: Words, statuses: [Status], attributes: [Attribute], facts: [String] = []) {
-            self.noun = noun
-            self.words = words
-            self.statuses = statuses
-            self.attributes = attributes
-            self.facts = facts
-        }
+        @Default([]) public let facts: [String]
     }
 }
 
