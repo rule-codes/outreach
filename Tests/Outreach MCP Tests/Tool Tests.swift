@@ -74,5 +74,27 @@
             #expect(read.output["people"].array?.count == 1)
             #expect(read.output["people"][0]["informed"] == "2026-11-18" && read.output["people"][0]["basis"] == "consent")
         }
+
+        @Test func `an agent is told to keep the register, removes a person and a venue, and reads past the first page`() async throws {
+            let database = try SQLite.Database()
+            try await Outreach.Schema.migrate(database)
+            let register = Outreach.Register(database: database, now: { Time.Instant(secondsSinceUnixEpoch: 1_795_000_000) })
+            let provider = Outreach.Tools(register, subject: .venue, basis: .invented, today: { nil })
+            #expect(provider.instructions.contains("save_venue, save_contact and save_outreach"))
+            let tools = provider.tools
+            for index in 0...Outreach.Tools.length {
+                #expect(!(try await Self.call(tools, "save_venue", [("name", .string("Venue \(100 + index)"))])).failed)
+            }
+            let first = try await Self.call(tools, "register", [])
+            #expect(first.output["entries"].array?.count == Outreach.Tools.length)
+            let next = first.output["next"]
+            #expect(next != .null)
+            let second = try await Self.call(tools, "register", [("after", next)])
+            #expect(second.output["entries"].array?.count == 1 && second.output["next"] == .null)
+            let venue = second.output["entries"][0]["number"]
+            let person = try await Self.call(tools, "save_contact", [("venue", venue), ("name", "Ann Example"), ("source", "Their own site"), ("purpose", "Exhibition"), ("review", "2027-11-20")])
+            #expect(try await Self.call(tools, "remove_contact", [("number", person.output["contacts"][0]["number"])]).output["removed"] == true)
+            #expect(try await Self.call(tools, "remove_venue", [("number", venue)]).output["removed"] == true)
+        }
     }
 #endif

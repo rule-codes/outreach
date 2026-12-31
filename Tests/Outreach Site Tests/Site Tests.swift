@@ -34,6 +34,12 @@
             return String(decoding: bytes, as: UTF8.self)
         }
 
+        @Test func `the page is headed by the site's name`() async throws {
+            let site = try await site()
+            #expect(!site.name().isEmpty)
+            #expect(Self.text(await site.page([])).contains(site.name()))
+        }
+
         @Test func `an entry added through the form is on the page, whose forms post to the path`() async throws {
             let site = try await site()
             #expect(await site.post(Self.pairs([("action", "entry-add"), ("name", "Fixture Venue")])) == .redirect("/review?tab=venues#entry-1"))
