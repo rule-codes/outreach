@@ -4,7 +4,7 @@
     import SQL
 
     extension Outreach.Schema {
-        public struct Former: Sendable {
+        public struct Former: Sendable, Hashable {
             public let name: String
             public let column: String
             public let attributes: [String]

@@ -5,7 +5,7 @@
 
     extension Outreach.Record {
         @Table("outreachSubjectValues")
-        public struct Value: SQL.Table, Equatable, Sendable {
+        public struct Value: SQL.Table, Hashable, Sendable {
             public let subject: Int
             public let key: String
             public let value: String

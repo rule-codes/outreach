@@ -1,5 +1,5 @@
 extension Outreach {
-    public enum Refusal: String, Swift.Error, Sendable, Equatable {
+    public enum Refusal: String, Swift.Error, Equatable {
         case notFound
         case unnamed
         case taken

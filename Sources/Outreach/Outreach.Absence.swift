@@ -1,5 +1,5 @@
 extension Outreach {
-    public enum Absence: Swift.Error, Sendable, Equatable {
+    public enum Absence: Swift.Error, Equatable {
         case notFound
         case unreadable
     }

@@ -2,7 +2,7 @@ public import ISO_639
 public import Outreach
 
 extension Outreach {
-    public struct Words: Sendable {
+    public struct Words: Sendable, Hashable {
         public let all: String
         public let name: String
         public let status: String
