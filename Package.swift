@@ -41,6 +41,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
         .package(url: "https://github.com/rule-codes/sql", branch: "main", traits: ["Interface"]),
         .package(url: "https://github.com/rule-codes/sqlite", branch: "main", traits: ["SQL"]),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main"),
     ],
@@ -53,6 +54,7 @@ let package = Package(
                 .product(name: "ISO 639", package: "iso-639"),
                 .product(name: "ISO 8601-1", package: "iso-8601-1"),
                 .product(name: "Product Macro", package: "product"),
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Time", package: "time"),
             ]
