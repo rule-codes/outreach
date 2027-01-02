@@ -5,7 +5,7 @@
     public import SQL_Test_Support
     import ISO_8601_1
     import Tagged
-    import Time_Test_Support
+    public import Time_Test_Support
 
     extension Outreach {
         public enum Laws {}
@@ -13,6 +13,10 @@
 
     extension Outreach.Laws {
         public static func violations(of database: some ISO.`9075`.`3`.Database) async -> [SQL_Test_Support::Laws.Violation] {
+            await violations { moment in Outreach.Register(database: database, now: { moment }) }
+        }
+
+        public static func violations(of register: (Time.Instant) -> Outreach.Register) async -> [SQL_Test_Support::Laws.Violation] {
             let collector = SQL_Test_Support::Laws.Collector()
             func refused<E: Swift.Error & Equatable>(_ law: String, _ refusal: E, _ body: () async throws(E) -> Void) async {
                 do throws(E) {
@@ -32,8 +36,8 @@
                 collector.record("the laws' days", expected: "days", actual: "none")
                 return collector.violations
             }
-            let register = Outreach.Register(database: database, now: { Time.Instant(secondsSinceUnixEpoch: 1_795_000_000) })
-            let later = Outreach.Register(database: database, now: { Time.Instant(secondsSinceUnixEpoch: 1_795_000_100) })
+            let later = register(Time.Instant(secondsSinceUnixEpoch: 1_795_000_100))
+            let register = register(Time.Instant(secondsSinceUnixEpoch: 1_795_000_000))
 
             await collector.attempt("a new register holds nothing") {
                 let listing = try await register.listing(nil, after: nil, limit: 10)
